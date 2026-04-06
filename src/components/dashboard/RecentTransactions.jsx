@@ -10,7 +10,7 @@ function RecentTransactions({data}) {
     };
 
     return (
-        <div className="card hover:scale-[1.02] min-h-70 flex flex-col transition-transform">
+        <div className="card hover:scale-[1.02] min-h-70 flex flex-col transition-transform ">
             
             <h3 className="text-lg font-semibold mb-2">Recent Transactions</h3>
 

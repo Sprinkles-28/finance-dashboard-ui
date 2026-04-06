@@ -22,7 +22,7 @@ function TransactionTable({ data, isAdmin, setData, onEdit }) {
       {data.map((t) => (
         <tr
           key={t.id}
-          className="bg-white dark:bg-gray-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-gray-800 dark:hover:to-gray-800 transition shadow-sm hover:shadow-md">
+          className="bg-white dark:bg-gray-900 hover:bg-gradient-to-r hover:from-blue-50 hover:to-purple-50 dark:hover:from-gray-800 dark:hover:to-gray-800 transition shadow-sm hover:shadow-md ">
           {/* FIRST CELL */}
           <td className="px-4 py-3 rounded-l-xl">
             {t.date}

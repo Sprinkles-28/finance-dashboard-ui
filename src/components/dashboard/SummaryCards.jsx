@@ -6,7 +6,7 @@ function SummaryCards({ title, amount, bgGradient}){
         <div className={`card relative overflow-hidden hover:scale-[1.02] transition-transform`}>
   
   {/* Subtle gradient glow */}
-  <div className={`absolute inset-0 opacity-40 ${bgGradient}`}></div>
+  <div className={`absolute inset-0 opacity-40 ${bgGradient} pointer-events-none`}></div>
 
   <div className="relative z-10 flex flex-col gap-2 hover:scale-[1.02] transition-transform">
             <p className="text-sm text-semibold text-gray-800 dark:text-gray-200">

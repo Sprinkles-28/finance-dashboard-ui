@@ -12,11 +12,14 @@
   @apply bg-white/70 dark:bg-gray-900/70 backdrop-blur-md  
   shadow-lg dark:shadow-lg dark:shadow-gray-800/60 rounded-2xl p-4 border border-gray-200/50 dark:border-gray-700/50 transition-all duration-300;
 }
-
+.btn {
+    @apply px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600;
+  }
 .card {
   position: relative;
   overflow: hidden;
 }
+
 
 .card::before {
   content: "";
@@ -26,6 +29,7 @@
   opacity: 0;
   transition: opacity 0.9s ease;
   z-index: 0;
+ pointer-events: none;
 }
 
 .card:hover::before {
@@ -36,9 +40,7 @@
   @apply bg-gray-100/70 dark:bg-gray-800/70 backdrop-blur-md px-3 py-2 rounded-lg  focus:outline-none focus:ring-2 focus:ring-blue-400;
 }
 
-  .btn {
-    @apply px-4 py-2 rounded bg-blue-500 text-white hover:bg-blue-600;
-  }
+  
 }
 
 @layer base {
