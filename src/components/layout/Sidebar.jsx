@@ -37,7 +37,7 @@ function Sidebar({ isOpen, setIsOpen, isCollapsed, setIsCollapsed }) {
   ];
 
   const linkBase = "flex items-center gap-3 p-3 rounded-lg transition";
-  const linkActive = "bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold ";
+  const linkActive = "bg-gradient-to-r from-blue-500 to-purple-500 text-white font-bold shadow-md ";
   const linkInactive = "text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700";
 
   const showText = (isOpen && isMobile) || isMobile|| (isTablet && !isCollapsed) || isDesktop;

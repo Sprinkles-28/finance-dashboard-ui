@@ -1,6 +1,6 @@
 function FilterBar({ onAdd, filters, setFilters, isAdmin }) {
   return (
-    <div className="card flex flex-wrap gap-3 items-center justify-between">
+    <div className="card flex flex-wrap gap-3 items-center justify-between shadow-md backdrop-blur-md">
       
       <input
         type="text"
@@ -12,8 +12,8 @@ function FilterBar({ onAdd, filters, setFilters, isAdmin }) {
         }
       />
 
-      <select
-        className="input"
+      <select 
+        className="input rounded-lg "
         value={filters.type}
         onChange={(e) =>
           setFilters({ ...filters, type: e.target.value })

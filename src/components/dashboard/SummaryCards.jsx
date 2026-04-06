@@ -1,14 +1,19 @@
 import { CircleAlertIcon } from "lucide-react";
 
-function SummaryCards({ title, amount, color}){
+function SummaryCards({ title, amount, bgGradient}){
     const isNegative = amount < 0;
     return(
-        <div className="card flex flex-col gap-2 hover:scale-[1.02] transition-transform">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
+        <div className={`card relative overflow-hidden hover:scale-[1.02] transition-transform`}>
+  
+  {/* Subtle gradient glow */}
+  <div className={`absolute inset-0 opacity-40 ${bgGradient}`}></div>
+
+  <div className="relative z-10 flex flex-col gap-2 hover:scale-[1.02] transition-transform">
+            <p className="text-sm text-semibold text-gray-800 dark:text-gray-200">
                 {title}
             </p>
-            <div className="flex flex-row gap-6">
-            <h2 className={`text-2xl font-bold ${color}`}>
+            <div className="flex items-center justify-between">
+            <h2 className={`text-2xl font-bold text-gray-800 dark:text-gray-100`}>
                 ₹{amount.toLocaleString()}
             </h2>
 
@@ -19,6 +24,7 @@ function SummaryCards({ title, amount, color}){
 
                 </div>
             )}
+        </div>
         </div>
         </div>
     )

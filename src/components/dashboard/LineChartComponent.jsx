@@ -18,14 +18,14 @@ function LineChartComponent({ data }) {
       <ResponsiveContainer width="100%" height="90%">
         <LineChart data={data}>
           
-          <CartesianGrid strokeDasharray="3 3" className="bg-gray-900 dark:bg-gray-100"/>
+          <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2}/>
 
-          <XAxis dataKey="month" />
+          <XAxis dataKey="label" />
           <YAxis />
 
-          <Tooltip />
+          <Tooltip  contentStyle={{ borderRadius: "10px" }} />
 
-          <Line
+          <Line 
             type="monotone"
             dataKey="income"
             stroke="#22c55e"

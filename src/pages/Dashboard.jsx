@@ -4,7 +4,7 @@ import SummaryCards from "../components/dashboard/SummaryCards";
 import { transactions } from "../mock_data/mock_transactions";
 import { calculate_summaries, filter_summaries_range } from "../utils/finance_utils";
 import LineChartComponent from "../components/dashboard/LineChartComponent";
-import { getMonthlyData } from "../utils/finance_utils";
+import { getChartData } from "../utils/finance_utils";
 import DonutChartComponent from "../components/dashboard/DonutChartComponent";
 import { getCategoryData   } from "../utils/finance_utils";
 import RecentTransactions from "../components/dashboard/RecentTransactions";
@@ -35,14 +35,14 @@ function Dashboard() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4">
-          <SummaryCards title="Total Balance" amount={mock_balance} color="text-blue-500" ></SummaryCards>
-          <SummaryCards title="Total Income" amount={mock_income} color="text-green-500" />
-          <SummaryCards title="Total Expenses" amount={mock_expenses} color="text-red-500" />
+          <SummaryCards title="Total Balance" amount={mock_balance} bgGradient="bg-gradient-to-r from-blue-500 to-pink-500" />
+          <SummaryCards title="Total Income" amount={mock_income} bgGradient="bg-gradient-to-r from-green-500 to-emerald-500" />
+          <SummaryCards title="Total Expenses" amount={mock_expenses} bgGradient="bg-gradient-to-r from-red-500 to-pink-500" />
         </div>
 
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="lg:w-full">
-          <LineChartComponent data={getMonthlyData(filtered_data)} />
+          <LineChartComponent data={getChartData(filtered_data, timefilter)} />
           </div>
           <div className="lg:w-1/3">
           <RecentTransactions data={recent_transactions} />

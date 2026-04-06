@@ -42,25 +42,34 @@ export const filter_summaries_range = (transactions, range) => {
 };
 
 //Dashboard utility : Getting data for line chart
-export const getMonthlyData = (transactions) => {
-    const monthly_map = {};
-    transactions.forEach((t) => {
-        const date = new Date(t.date);
-        const key = `${date.getFullYear()}-${date.getMonth() + 1}`;
-        if (!monthly_map[key]) {
-            monthly_map[key] = { month:key, income: 0, expenses: 0 };
-        }
-        if (t.type === "income") {
-            monthly_map[key].income += t.amount;
-        } else {
-            monthly_map[key].expenses += t.amount;
-        }
-    });
-    return Object.values(monthly_map).map((m) => ({
-        ...m,
-        balance: m.income - m.expenses,
-    })
-    );
+export const getChartData = (transactions, range) => {
+  const map = {};
+
+  transactions.forEach((t) => {
+    const date = new Date(t.date);
+
+    let key;
+
+    if (range === "thisMonth" || range === "previousMonth") {
+      // Group by DAY
+      key = date.getDate(); // 1, 2, 3...
+    } else {
+      // Group by MONTH
+      key = `${date.getFullYear()}-${date.getMonth() + 1}`;
+    }
+
+    if (!map[key]) {
+      map[key] = { label: key, income: 0, expenses: 0 };
+    }
+
+    if (t.type === "income") {
+      map[key].income += t.amount;
+    } else {
+      map[key].expenses += t.amount;
+    }
+  });
+
+  return Object.values(map);
 };
 
 //Dashboard utility : Geting data for category breakdown in Donut chart
@@ -191,4 +200,34 @@ export const getMonthlyComparison = (transactions) => {
 export const capitalize = (str) => {
   if (!str) return "";
   return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+};
+
+export const getCategoryComparison = (transactions) => {
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const prevMonth = currentMonth - 1;
+
+  const map = {};
+
+  transactions.forEach((t) => {
+    const date = new Date(t.date);
+
+    if (t.type === "expense") {
+      const cat = t.category;
+
+      if (!map[cat]) {
+        map[cat] = { category: cat, current: 0, previous: 0 };
+      }
+
+      if (date.getMonth() === currentMonth) {
+        map[cat].current += t.amount;
+      }
+
+      if (date.getMonth() === prevMonth) {
+        map[cat].previous += t.amount;
+      }
+    }
+  });
+
+  return Object.values(map);
 };
